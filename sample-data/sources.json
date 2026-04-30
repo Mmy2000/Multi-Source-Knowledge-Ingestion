@@ -1,0 +1,23 @@
+{
+  "records": [
+    {
+      "source_type": "slack",
+      "source_key": "pricing-2026-04-20",
+      "title": "Pricing working group thread",
+      "text": "Last week the product team decided to keep annual pricing unchanged and test a smaller startup tier. Sales asked for rollout notes by Friday. Finance warned that discounting should stay below 12 percent.",
+      "metadata": {
+        "channel": "product-pricing",
+        "author": "simulated"
+      }
+    },
+    {
+      "source_type": "notion",
+      "source_key": "support-retro-q2",
+      "title": "Support retro notes",
+      "text": "Frequent issues mentioned in support logs include export delays, billing confusion, and inconsistent onboarding guidance. The support team asked product operations to publish one owner for each recurring issue.",
+      "metadata": {
+        "workspace": "notion-demo"
+      }
+    }
+  ]
+}
