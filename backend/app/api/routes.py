@@ -8,7 +8,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import Settings, get_settings
 from app.db.session import AsyncSessionLocal, get_session
-from app.models import Chunk, Document, IngestionJob, Insight
+from app.models import Document, IngestionJob, Insight
 from app.schemas import (
     ChunkPreview,
     DocumentDetail,

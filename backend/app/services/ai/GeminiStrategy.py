@@ -1,6 +1,7 @@
 from app.core.config import Settings
-from app.services.ai.LLMStrategy import LLMStrategy
+from app.services.ai.LLMStrategy import EmbeddingStrategy, LLMStrategy
 from openai import AsyncOpenAI
+import httpx
 
 class GeminiStrategy(LLMStrategy):
     def __init__(self, settings: Settings) -> None:
@@ -26,3 +27,24 @@ class GeminiStrategy(LLMStrategy):
             temperature=temperature,
         )
         return response.choices[0].message.content or ""
+    
+class GeminiEmbeddingStrategy(EmbeddingStrategy):
+    def __init__(self, settings: Settings) -> None:
+        self._model = settings.gemini_embedding_model
+        self._client = AsyncOpenAI(
+            api_key=settings.gemini_api_key,
+            base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        )
+
+    def provider_name(self) -> str:
+        return "gemini"
+
+    def dimensions(self) -> int:
+        return 768
+
+    async def embed(self, texts: list[str]) -> list[list[float]]:
+        response = await self._client.embeddings.create(
+            model=self._model,
+            input=texts,
+        )
+        return [item.embedding for item in response.data]

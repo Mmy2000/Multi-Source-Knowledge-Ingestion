@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     openai_chat_model: str = "gpt-4.1-mini"
     gemini_api_key: str = ""
     gemini_chat_model: str = "gemini-3-flash-preview"
-    gemini_embedding_model: str = "text-embedding-004"
+    gemini_embedding_model: str = "gemini-embedding-2"
     chroma_host: str = "chroma"
     chroma_port: int = 8000
     chroma_collection: str = "knowledge_chunks"

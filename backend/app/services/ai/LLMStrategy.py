@@ -12,3 +12,14 @@ class LLMStrategy(ABC):
 
     @abstractmethod
     def provider_name(self) -> str: ...
+
+
+class EmbeddingStrategy(ABC):
+    @abstractmethod
+    async def embed(self, texts: list[str]) -> list[list[float]]: ...
+
+    @abstractmethod
+    def provider_name(self) -> str: ...
+
+    @abstractmethod
+    def dimensions(self) -> int: ...
